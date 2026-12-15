@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日早報 | 2026 年 12 月 15 日</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --paper: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --border: #e2dfd7;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --tech-accent: #0f766e;
+      --tech-soft: #f0fdfa;
+      --learn-accent: #b45309;
+      --learn-soft: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    header.masthead {
+      border-bottom: 3px double var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .masthead-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .masthead-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-world {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-tech {
+      background: var(--tech-soft);
+      color: var(--tech-accent);
+    }
+
+    .badge-learn {
+      background: var(--learn-soft);
+      color: var(--learn-accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .news-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfcfa;
+      transition: border-color 0.15s ease;
+    }
+
+    .news-card:hover {
+      border-color: #c5c0b5;
+    }
+
+    .news-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .news-num {
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .tech-card .news-num {
+      color: var(--tech-accent);
+    }
+
+    .news-headline {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .news-summary {
+      margin: 6px 0 10px;
+      font-size: 0.96rem;
+      color: #2f2f2f;
+    }
+
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .news-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tech-card .news-meta a {
+      color: var(--tech-accent);
+    }
+
+    .news-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .learn-box {
+      padding: 22px 24px;
+      border-radius: 10px;
+      background: var(--learn-soft);
+      border: 1px solid #fde68a;
+    }
+
+    .learn-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #92400e;
+    }
+
+    .learn-box p {
+      margin: 0 0 12px;
+      font-size: 0.97rem;
+    }
+
+    .learn-box ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: 0.94rem;
+    }
+
+    .learn-box li {
+      margin-bottom: 4px;
+    }
+
+    .learn-box .news-meta a {
+      color: var(--learn-accent);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 22px 18px;
+      }
+      .masthead-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div>
+        <h1 class="masthead-title">每日早報 MORNING BRIEF</h1>
+        <p class="masthead-subtitle">過去 24 小時全球重要國際新聞、AI 與科技動態精選</p>
+      </div>
+      <div class="masthead-meta">
+        <strong>2026 年 12 月 15 日 星期二</strong>
+        <span>資料涵蓋區間：2026-12-14 至 2026-12-15（UTC+8）</span>
+      </div>
+    </header>
+
+    <!-- (1) 10 則重要國際新聞 -->
+    <section aria-labelledby="world-news">
+      <div class="section-header">
+        <span class="section-badge badge-world">WORLD NEWS</span>
+        <h2 id="world-news" class="section-title">一、10 則重要國際新聞</h2>
+      </div>
+      <ol class="news-list">
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">01</span>中國對前日本統合幕僚長岩崎茂實施外交制裁</h3>
+          </div>
+          <p class="news-summary">中國外交部於 12 月 15 日宣布，對曾擔任台灣行政院顧問的前日本自衛隊統合幕僚長岩崎茂實施外交制裁，指控其與台獨勢力勾連。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-15</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEh71GnKFk5eFY9_UVjBr_xynKEtXCwj0bAdIFifp9I0-YH4MPGS6HZcGd71CG12kcfP9er2pyncY2UxcK5gZ5rLkIbnEK5Zrn-TC0iENMrayUKDsOBc5V61Ednvq2y53z34B0arFxPRGDjE3rJxs_YWFCucDHQ6IP_aHDeOO88s9WD8yxQ5bwHm2I0G0CxQN8=" target="_blank" rel="noopener noreferrer">Wikipedia 時事彙整（外交部公告）</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">02</span>中日代表於聯合國安理會公開辯論正面交鋒</h3>
+          </div>
+          <p class="news-summary">在聯合國安理會公開辯論會議上，中國與日本代表就歷史認識、區域安全局勢及近期涉台政治言論展開激烈交鋒；日方則重申戰後堅持和平發展道路的立場。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-15</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEh71GnKFk5eFY9_UVjBr_xynKEtXCwj0bAdIFifp9I0-YH4MPGS6HZcGd71CG12kcfP9er2pyncY2UxcK5gZ5rLkIbnEK5Zrn-TC0iENMrayUKDsOBc5V61Ednvq2y53z34B0arFxPRGDjE3rJxs_YWFCucDHQ6IP_aHDeOO88s9WD8yxQ5bwHm2I0G0CxQN8=" target="_blank" rel="noopener noreferrer">Wikipedia 時事彙整（聯合國安理會）</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">03</span>歐洲太空總署（ESA）部長級會議於羅馬登場</h3>
+          </div>
+          <p class="news-summary">歐洲太空總署各成員國部長於 12 月 15 日齊聚義大利羅馬召開中間期部長級會議（Intermediate Ministerial Meeting），為歐洲未來的太空探索、自主能力與產業競爭力制定共同戰略方向。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-15</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJakKksz2Yd7YVIB9T4Ker42QF47J_rOVBej5o-GrmuGdALR8AiuROCNGIrVQwW5fIFUbkDyrC_jUWW3iFKNSKGskFXwnnBmsG8YuPoeiOu1hm8vrEhmmpwF1LYLGYmYNAvIeCRlTUTK7duDb3hPH25-FSwWSULlnzORS3" target="_blank" rel="noopener noreferrer">European Space Agency (ESA)</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">04</span>以色列新政府批准成立「10 月 7 日襲擊」國家調查委員會</h3>
+          </div>
+          <p class="news-summary">由總理艾森科特（Gadi Eisenkot）領導的以色列新政府正式批准展開國家級正式調查，全面檢視 10 月 7 日襲擊事件中的情報研判與安全防務失誤。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWQlcAE2rdVHjLX-N9YIUwQCZmcuwGwO6Vr0nCAULAkckt7fPosBjF60XqEkcRiFqdQgaTTUU1YfwovQf6UL9pbykWAXTfRx7rRgHciwRkAuikPWxRxQ==" target="_blank" rel="noopener noreferrer">The Republic / AP News</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">05</span>BP 同意以最高 36 億美元出售英國北海油氣業務</h3>
+          </div>
+          <p class="news-summary">能源巨頭英國石油公司（BP）達成協議，將其成熟的英國北海石油與天然氣業務出售給 Serica Energy，交易總價值最高達 36 億美元，標誌著該公司資產組合的重大轉型。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWQlcAE2rdVHjLX-N9YIUwQCZmcuwGwO6Vr0nCAULAkckt7fPosBjF60XqEkcRiFqdQgaTTUU1YfwovQf6UL9pbykWAXTfRx7rRgHciwRkAuikPWxRxQ==" target="_blank" rel="noopener noreferrer">The Republic / AP News</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">06</span>美國跨黨派參議員施壓商務部，要求撤銷輝達部分對中出口許可</h3>
+          </div>
+          <p class="news-summary">由參議員伊莉莎白·華倫（Elizabeth Warren）等跨黨派議員聯名致函商務部長盧特尼克，要求立即收緊晶片出口管制並徹查走私漏洞，撤銷輝達（Nvidia）向中國及部分東南亞國家銷售先進 AI 硬體的許可。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXGRzUlIisErpA4dfEBhKxiTg5xp9UAN4Jv3RBPCmpP2pxvumn9oaVT_HzB0LUE4HWlo6Ow_wwYa10Md9xCpjgva1NoFAhNCOYS75A_IrvAIp6uCNIIzJ31CnRFd8slMHy2SO2lr4RKdreH7XA-a_gQoIhrGDfwi7F6D6iOfODHx66xpDDkH1r1MZppmjRbqVbRSkg7OdSh24wUL68BRT7MPeUdvuKH-FelM8h3wMhYwE=" target="_blank" rel="noopener noreferrer">The Washington Post</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">07</span>中日韓衛生官員於首爾會晤，深化全民健保與 AI 心理健康合作</h3>
+          </div>
+          <p class="news-summary">中國、日本與南韓的衛生官員於 12 月 14 日在首爾舉行三邊會議，聚焦強化全民健康覆蓋（UHC），並推動運用人工智慧與新興科技促進心理健康照護的跨國合作。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEh71GnKFk5eFY9_UVjBr_xynKEtXCwj0bAdIFifp9I0-YH4MPGS6HZcGd71CG12kcfP9er2pyncY2UxcK5gZ5rLkIbnEK5Zrn-TC0iENMrayUKDsOBc5V61Ednvq2y53z34B0arFxPRGDjE3rJxs_YWFCucDHQ6IP_aHDeOO88s9WD8yxQ5bwHm2I0G0CxQN8=" target="_blank" rel="noopener noreferrer">Wikipedia 時事彙整</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">08</span>巴基斯坦兩名小兒麻痺疫苗接種人員遭槍擊身亡</h3>
+          </div>
+          <p class="news-summary">武裝槍手在巴基斯坦襲擊並殺害兩名正在執行小兒麻痺疫苗接種任務的基層衛生人員，引發國際人道與援助組織的強烈譴責。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWQlcAE2rdVHjLX-N9YIUwQCZmcuwGwO6Vr0nCAULAkckt7fPosBjF60XqEkcRiFqdQgaTTUU1YfwovQf6UL9pbykWAXTfRx7rRgHciwRkAuikPWxRxQ==" target="_blank" rel="noopener noreferrer">The Republic / AP News</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">09</span>美國 LNG 流入強勁，歐洲與英國天然氣價格雙雙跌至多週低點</h3>
+          </div>
+          <p class="news-summary">受惠於美國液化天然氣（LNG）穩定輸歐及挪威管線供應恢復，歐洲天然氣基準價格回落至約每兆瓦時 74 歐元的兩個月低點，英國天然氣亦同步跌至八週以來新低。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGYUFDj3qzZr2CcN37tDv5WyvYMryX8E3cVZATZJcenMPolaDZNBwoNQki1YNvYb_-svD8iYaz5kq2WpQyd0S4s_mNJnf_xMMglRRZJ9Rbe84dOWW8INgtSxiqI5fozpeNLH5S7JEeTJ185QaZbQgG" target="_blank" rel="noopener noreferrer">Trading Economics</a></span>
+          </div>
+        </li>
+
+        <li class="news-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">10</span>全球市場靜待歐英日央行利率決策與美國 PPI 通膨數據</h3>
+          </div>
+          <p class="news-summary">投資人密切關注本週歐洲央行、英國央行與日本銀行的貨幣政策會議，以及即將公布的美國 11 月生產者物價指數（PPI）。美股指數小幅走高，國際原油價格回穩於每桶 77 美元上方。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFFIpz6_lbE6msdKU2UhBeDWVZ9jGMgTY_QsuHa27cyx92iTvo-O8KSt6uxeZqeZ4JWTuHYuPAL8NvtXa_XFnNC4vpvwg_pYYJ9jvnAO5NYlyUWT3VROZl-N-56wr9ZHFYJk47KF3fNV58uDESUaz_-pFmVxY=" target="_blank" rel="noopener noreferrer">Charles Schwab Market Update</a></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- (2) 5 則 AI 或科技領域的重要更新 -->
+    <section aria-labelledby="tech-news">
+      <div class="section-header">
+        <span class="section-badge badge-tech">AI &amp; TECH</span>
+        <h2 id="tech-news" class="section-title">二、5 則 AI 或科技領域的重要更新</h2>
+      </div>
+      <ol class="news-list">
+        <li class="news-card tech-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">01</span>NIST 今日舉辦「超級智慧風險管理框架（SI RMF）2.0」公開說明會</h3>
+          </div>
+          <p class="news-summary">美國國家標準暨技術研究院（NIST）於 12 月 15 日舉行線上公開網路研討會，深入解說最新《超級智慧風險管理框架 2.0》草案。新版框架保留「治理、映射、測量、管理」四大核心功能，並大幅強化對自主代理系統與先進架構全生命週期風險的規範。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-15</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnkpTgy2Anx377gRlQjhlbfOdKu_GOcGQxYDcKhRshy_Z3LJv5MoLVtcsY-hmZPNO_33YUJ4c8N9SIZ9XxALzdw4tFVk6LAMJG1YU_3i81wIznBIMgAE5TADyY-0I0LNhiMjNX4VXN-TFKTEnTxs0CdQr97M77EcCLxgEL-3A2Dsro9Cw9kc1E9byg1A3SoSQ8V9YzjQp8yQ9EDt31XiK88KJb8KyXn2ibplZ9RALy4Ec5xg==" target="_blank" rel="noopener noreferrer">NIST 官方公告</a></span>
+          </div>
+        </li>
+
+        <li class="news-card tech-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">02</span>AI 驅動網攻鎖定數十個美國政府網站，利用微軟「NemesIIS」漏洞</h3>
+          </div>
+          <p class="news-summary">資安記者 Zack Whittaker 披露，駭客組織正大規模運用自動化 AI 工具，利用微軟網頁伺服器軟體新發現的無密碼遠端控制漏洞「NemesIIS」（CVE-2026-142748），在系統管理員來得及部署緊急修補前，對數十個美國政府網站發動閃電攻擊。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF__WzXdChmJDTVdNkAN89w6ctJ2dHHz5XF1qOqkFyv2dFX-8kJvF8vkWEJaOGoiJq55p8bZRV269UVHAK0hSQwU2-UmcQbXvs1f0QQ0wop87khhnYWU-0kLZ5_lmXstsIYbb_RR_cZe4bC8GjcvRradphVgzbVZlESrzOMO651PIS_KH_kEDLVcGCKlCCKejSHvLnL0Sq89-axsnabg1KO" target="_blank" rel="noopener noreferrer">TechCrunch</a></span>
+          </div>
+        </li>
+
+        <li class="news-card tech-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">03</span>YC 新創 Kara 獲 820 萬美元融資，以人造鑽石為 AI 晶片散熱</h3>
+          </div>
+          <p class="news-summary">由 Y Combinator 支持的新創公司 Kara 宣布完成 820 萬美元種子輪融資（由 Initialized Capital 領投）。該公司透過化學氣相沉積（CVD）技術製造導熱率約為銅五倍的人造鑽石散熱片，致力解決資料中心高算力 AI 晶片的過熱瓶頸。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKJYiKs0vpLLkKYkKC3qv5rYIcQEshLdROJzoVsjGT4N3HOXMID86DU-5O-Zm1YXkZHcIiiPORgeI98hxcP4O0YqgcHKW7ZG4iU65OMk7MXxjEdYBm65gqbF1D91HpOWAV2yqXXPVxKAdspvG5jcVH1BIms47qSvHd31RnGZY6ryQ4Zv6864rkjeoBTBaWfl42F1OjprsIE9B6NE2-S_G7" target="_blank" rel="noopener noreferrer">TechCrunch</a></span>
+          </div>
+        </li>
+
+        <li class="news-card tech-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">04</span>AI 硬體需求強勁，日經 225 指數受科技與半導體股帶動大漲逾 1.8%</h3>
+          </div>
+          <p class="news-summary">受惠於日本大型製造商商業信心創下數十年來新高，加上企業對 AI 硬體與基礎設施的持續需求，軟銀集團（SoftBank Group）與半導體設備廠 Lasertec 等權值股領漲，推升日經 225 指數於 12 月 14 日勁揚超過 1.8%。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQER9_qIP7tFVPJd_FCFD5nY_o6Vh8NhJX26AD3lnbEA6IaEdGx72DvsaRfHxH9OmWZHlT2jlBSeXJox73-eU8if9O769JtcCRtuu59QldaPMAoPUs2m5w19wMjCj5oUnFVjWph49gYzspPq" target="_blank" rel="noopener noreferrer">Trading Economics</a></span>
+          </div>
+        </li>
+
+        <li class="news-card tech-card">
+          <div class="news-card-header">
+            <h3 class="news-headline"><span class="news-num">05</span>Meta 與微軟等大型科技平台傳出廣泛服務中斷</h3>
+          </div>
+          <p class="news-summary">進入 12 月中旬，包括 Meta 與 Microsoft 在內的多個大型科技與雲端平台接連發生廣泛服務中斷事件，引發業界對雲端基礎設施韌性與高負載穩定性的高度關注。</p>
+          <div class="news-meta">
+            <span>發布日期：2026-12-14</span>
+            <span>來源：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHSKRBo_rYtG2lq7l3CQrlcSyHa12bk9c7iZH8SBzE03LbHaOol2awWEbigB5tl6ahk5JhHmTsdeLFtiT9cYahFf1ZYtpGVTZtumHRhyMLauisK-0wAEQwR-6zp72TescpuDan-hg==" target="_blank" rel="noopener noreferrer">Morningstar</a></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- (3) 1 項今日可以學習或嘗試的新知識 -->
+    <section aria-labelledby="daily-learn">
+      <div class="section-header">
+        <span class="section-badge badge-learn">LEARN TODAY</span>
+        <h2 id="daily-learn" class="section-title">三、今日可以學習或嘗試的新知識</h2>
+      </div>
+      <div class="learn-box">
+        <h3>動手嘗試 GitHub Copilot CLI 與「代理驅動開發工作流（Agent-Driven Workflows）」</h3>
+        <p>配合今日（12 月 15 日）登場的 <strong>GitHub Copilot Day</strong> 與 <strong>《Universe: Under the Hood》</strong> 線上技術議程，今天非常適合花 20 分鐘深入了解如何將 AI 代理真正融入終端機與日常開發流程：</p>
+        <ul>
+          <li><strong>練習重點 1：</strong>透過實作實驗室（Hands-on Labs）學習使用 <strong>GitHub Copilot CLI</strong>，在命令列中直接以自然語言生成、解釋並除錯 Shell 指令與 Git 操作。</li>
+          <li><strong>練習重點 2：</strong>探索《Universe: Under the Hood》公開的進階代理執行環境（Agent Execution Environments），了解如何設定安全的沙盒與工作流，讓 AI 代理自主完成測試、重構與程式碼審查。</li>
+        </ul>
+        <div class="news-meta">
+          <span>發布／活動日期：2026-12-15</span>
+          <span>來源 1：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2aJb0crkhSnCa329yyubzUevWWK04hvaojnCaVt3S218utI10p_eq7pEvlrJaK7IGe3NqqW-Sfo_--jyK1EH_94guDFfhWySdwsmAc4vduAZqHnI86PTjF7cB5X16" target="_blank" rel="noopener noreferrer">GitHub（Universe: Under the Hood）</a></span>
+          <span>來源 2：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQBwhVs5w2wuv2wkM_Q5DHqxoP8kY-b4kmpwMZFKmwQ3VWeAtJTN55AQnWFxrthcI0mdTsYn9MSebqLibsc2Hcliqiu3S6tGB1C-9DsJao9daYsbIBkgdB264sQ2Sk8VMl" target="_blank" rel="noopener noreferrer">Microsoft（GitHub Copilot Day）</a></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      本早報僅彙整過去 24 小時（2026-12-14 至 2026-12-15）可驗證之公開新聞來源與發布日期，不重複收錄過時資訊，亦不編造任何未經證實之內容。
+    </footer>
+  </div>
+</body>
+</html>
